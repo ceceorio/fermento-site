@@ -6,7 +6,9 @@ import { notFound } from "next/navigation"
 import { YouTubeEmbed } from "@/components/shared/YouTubeEmbed"
 import Image from "next/image"
 import Link from "next/link"
-import { ExternalLink } from "lucide-react"
+import { ExternalLink, Download } from "lucide-react"
+import { publications } from "@/content/publications"
+import { ContadorLeitores } from "@/components/shared/ContadorLeitores"
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -25,6 +27,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   const area = areas.find(a => a.id === project.areaId)
   const institutionProjects = projects.filter(p => p.institutionId === project.id)
+  const book = publications.find(p => p.projectSlug === project.slug)
 
   return (
     <>
@@ -85,6 +88,30 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 {/* VIDEO OR THUMBNAIL */}
                 {project.videoId && (
                   <YouTubeEmbed videoId={project.videoId} title={project.title} />
+                )}
+
+                {/* LIVRO PARA DOWNLOAD */}
+                {book && (
+                  <div className="flex flex-col sm:flex-row gap-6 p-6 border border-fermento-yellow/40 bg-fermento-charcoal rounded-xl">
+                    {book.coverImage && (
+                      <Link href={`/publicacoes/${book.slug}`} className="relative w-32 shrink-0 aspect-[2/3] rounded overflow-hidden border border-fermento-border">
+                        <Image src={book.coverImage} alt={`Capa de ${book.title}`} fill unoptimized={book.coverImage.startsWith("http")} className="object-cover" sizes="128px" />
+                      </Link>
+                    )}
+                    <div className="space-y-4">
+                      <h2 className="font-serif text-2xl text-fermento-white">Leia o livro</h2>
+                      <p className="text-fermento-gray">O eBook está disponível gratuitamente em formato EPUB.</p>
+                      <div className="flex flex-wrap gap-3">
+                        <a href={book.contador ? `/api/contador/${book.slug}/baixar` : book.fileUrl} className="inline-flex items-center rounded-md bg-fermento-yellow px-5 py-3 text-sm font-bold text-fermento-black hover:opacity-90">
+                          <Download className="mr-2 h-4 w-4" /> Baixar o livro (EPUB)
+                        </a>
+                        <Link href={`/publicacoes/${book.slug}`} className="inline-flex items-center rounded-md border border-fermento-border px-5 py-3 text-sm font-medium text-fermento-white hover:border-fermento-yellow">
+                          Ficha completa
+                        </Link>
+                      </div>
+                      {book.contador && <ContadorLeitores slug={book.slug} />}
+                    </div>
+                  </div>
                 )}
 
                 {/* SOBRE O PROJETO */}
