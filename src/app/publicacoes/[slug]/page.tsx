@@ -5,6 +5,8 @@ import { notFound } from "next/navigation"
 import { BookOpen, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { MaximizeButton } from "@/components/shared/MaximizeButton"
+import { ContadorLeitores } from "@/components/shared/ContadorLeitores"
+import Link from "next/link"
 
 export function generateStaticParams() {
   return publications.map((pub) => ({
@@ -45,6 +47,18 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                 </span>
               ))}
             </div>
+
+            {publication.fileType === "epub" && (
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-4">
+                <a
+                  href={publication.contador ? `/api/contador/${publication.slug}/baixar` : publication.fileUrl}
+                  className="inline-flex items-center justify-center rounded-md bg-fermento-yellow px-6 py-4 text-base font-bold text-fermento-black hover:opacity-90"
+                >
+                  <Download className="mr-2 h-5 w-5" /> Baixar o livro grátis (EPUB)
+                </a>
+                {publication.contador && <ContadorLeitores slug={publication.slug} />}
+              </div>
+            )}
           </div>
         </section>
 
@@ -84,7 +98,34 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                 <p className="lead text-xl text-fermento-gray mb-12">
                   {publication.summary}
                 </p>
-                {publication.fileUrl ? (
+                {publication.fileType === "epub" ? (
+                  <div className="not-prose space-y-6 mt-8 p-6 md:p-8 bg-fermento-charcoal border border-fermento-border rounded-lg">
+                    <h3 className="font-serif text-2xl text-fermento-white">Baixe o livro gratuitamente</h3>
+                    <p className="text-fermento-gray leading-relaxed">
+                      eBook em formato EPUB. No iPhone e no iPad, abre direto no app Livros. No Android, use o Google Play Livros ou outro leitor de EPUB. No computador, abre no Livros (Mac), no Calibre ou no Thorium.
+                    </p>
+                    <Button asChild size="lg" className="w-full sm:w-auto">
+                      <a href={publication.contador ? `/api/contador/${publication.slug}/baixar` : publication.fileUrl}>
+                        <Download className="mr-2 h-5 w-5" /> Baixar o livro (EPUB)
+                      </a>
+                    </Button>
+                    {publication.shortLink && (
+                      <p className="text-sm text-fermento-gray">
+                        Compartilhe: <span className="text-fermento-yellow font-medium">fermentocultural.com.br/livro/{publication.shortLink}</span>
+                      </p>
+                    )}
+                    {publication.projectSlug && (
+                      <p className="text-sm">
+                        <Link href={`/projetos/${publication.projectSlug}`} className="text-fermento-yellow hover:underline">Conheça o projeto →</Link>
+                      </p>
+                    )}
+                    {publication.contentWarning && (
+                      <p className="text-xs text-fermento-gray border-t border-fermento-border pt-4">
+                        <strong className="text-fermento-white">Aviso de conteúdo:</strong> {publication.contentWarning}
+                      </p>
+                    )}
+                  </div>
+                ) : publication.fileUrl ? (
                   <div className="space-y-4 mt-8">
                     <div className="flex items-center justify-between">
                       <h3 className="font-serif text-2xl text-fermento-white m-0">Leitor Digital</h3>

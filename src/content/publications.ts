@@ -1,5 +1,36 @@
 export const publications = [
   {
+    id: "ultima-tela-verao",
+    slug: "a-ultima-tela-de-um-verao-carioca",
+    shortLink: "ultima-tela",
+    contador: true,
+    fileType: "epub",
+    projectSlug: "ultima-tela-de-um-verao-carioca",
+    title: "A Última Tela de um Verão Carioca",
+    category: "Fermento Cultural",
+    summary: "Caio tem lúpus, distimia, uma faculdade de psicologia em andamento e um talento quase profissional para se apaixonar sem salva-vidas. Léo é pintor, lindo, misterioso e tem um hábito curioso: nunca pinta rostos ou olhares. Suas telas nascem sempre em pares, e uma delas fica e a outra sempre desaparece. Entre o coreto da Praça São Salvador, as ruas arborizadas de Ipanema, Gardênia Azul e os canais da Ilha da Gigoia, os dois vivem três anos de paixão, ciúme, poemas, sumiços e brigas dignas de novela das nove. Até a manhã em que Léo vai embora sem deixar bilhete, e na parede do corredor fica o retrato de um homem triste. Anos depois, um cômodo sempre fechado numa casa da Gigoia guarda uma tela que Caio reconheceria em qualquer lugar. E a pergunta que ele passou tanto tempo evitando volta com toda a força: afinal, quem era o homem com quem ele se casou? Narrado com humor afiado, gírias gays, cariocas e com muita emoção, A Última Tela de um Verão Carioca é um romance sobre amores pela metade, segredos escondidos nos detalhes e a coragem de, enfim, ser visto de frente.",
+    tags: ["Romance", "Literatura", "Rio de Janeiro"],
+    fileUrl: "/livros/a-ultima-tela-de-um-verao-carioca.epub",
+    downloadMirror: "https://drive.usercontent.google.com/download?id=1q4xSd9CcIEHQYYEA9PyiQmuFqQA1VN8a&export=download",
+    coverImage: "https://lh3.googleusercontent.com/d/1hi9bYhB5TnuQEzAofI29sos9OTYanLsP=w1000",
+    contentWarning: "Este livro contém linguagem explícita, cenas de sexo, uso de drogas, menções a abuso sexual na adolescência, ideação suicida, internação psiquiátrica e homofobia religiosa.",
+    details: {
+      "Ano": "2026 · 1ª edição",
+      "Autores": "Cícero Augusto Nogueira de Brito e Douglas Menezes de Oliveira",
+      "Prefácio": "Prof. Dr. Sérgio Aguiar de Medeiros",
+      "ISBN": "978-65-970600-1-6",
+      "Formato": "eBook (EPUB)",
+      "Coordenação geral": "Cícero Nogueira",
+      "Produção executiva": "Luciana Meireles",
+      "Revisão": "Douglas de Oliveira",
+      "Designer da capa": "Gabriel Caymmi",
+      "Apoio": "Casa Nem, Travessia",
+      "Patrocínio": "Governo do Estado do Rio de Janeiro e Secretaria de Estado de Cultura e Economia Criativa (SECEC-RJ), Edital Literatura do Rio ao RJ (Chamada Pública nº 02/2025)",
+      "Reconhecimento": "1º lugar na capital, com nota máxima, no Edital Literatura do Rio ao RJ 2025",
+      "Editora": "Fermento Cultural"
+    }
+  },
+  {
     id: "brutas-flores",
     slug: "brutas-flores",
     title: "Brutas Flores",
@@ -127,7 +158,7 @@ export const publications = [
     coverImage: "/editora-curio/vidas-intramuros.jpg",
     details: {
       "Ano": "2016",
-      "Coordenação": "Cícero Nogueira",
+      "Coordenação": "João Paulo dos Reis Velloso, Marília Pastuk, Ana Paula Degani",
       "Organização": "Ana Paula Degani, Tatiana Bastos",
       "Autores": "Diego Santos Francisco, Eduardo Alves, Elis Regina Castro Lopes, Janaína Damaceno, Luciana Meireles, Maíra Fernandes, Maria Tereza Azevedo da Silva, Monique Bier Freitas, Nana Queiroz",
       "Revisão": "Cássia Ferreira Andrade",
@@ -135,4 +166,4 @@ export const publications = [
       "Editora": "Editora Curió"
     }
   }
-];
+]

@@ -24,6 +24,7 @@ export function PublicationCard({ slug, title, summary, category, tags, coverIma
             src={coverImage} 
             alt={`Capa de ${title}`} 
             fill 
+            unoptimized={coverImage.startsWith("http")}
             className="object-cover transition-transform group-hover:scale-105"
           />
         </div>
