@@ -158,7 +158,7 @@ export const publications = [
     coverImage: "/editora-curio/vidas-intramuros.jpg",
     details: {
       "Ano": "2016",
-      "Coordenação": "João Paulo dos Reis Velloso, Marília Pastuk, Ana Paula Degani",
+      "Coordenação": "Cícero Nogueira",
       "Organização": "Ana Paula Degani, Tatiana Bastos",
       "Autores": "Diego Santos Francisco, Eduardo Alves, Elis Regina Castro Lopes, Janaína Damaceno, Luciana Meireles, Maíra Fernandes, Maria Tereza Azevedo da Silva, Monique Bier Freitas, Nana Queiroz",
       "Revisão": "Cássia Ferreira Andrade",
@@ -166,4 +166,4 @@ export const publications = [
       "Editora": "Editora Curió"
     }
   }
-]
+];
