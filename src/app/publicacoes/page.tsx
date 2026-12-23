@@ -1,7 +1,14 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { publications } from "@/content/publications"
 import { PublicationCard } from "@/components/shared/PublicationCard"
+
+export const metadata = metaPagina({
+  titulo: "Publicações e Inteligência",
+  descricao: "Livros, guias, metodologias e reflexões sobre gestão sociocultural, com download gratuito. Inclui A Última Tela de um Verão Carioca e o acervo da Curió Editora.",
+  caminho: "/publicacoes",
+})
 
 export default function PublicacoesPage() {
   return (

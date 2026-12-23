@@ -1,8 +1,15 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { projects } from "@/content/projects"
 import { areas } from "@/content/areas"
 import { ProjectCard } from "@/components/shared/ProjectCard"
+
+export const metadata = metaPagina({
+  titulo: "Ecossistema Fermento: projetos",
+  descricao: "Projetos próprios, instituições sob gestão e parcerias estratégicas na cultura, na educação, na arte e no impacto social.",
+  caminho: "/projetos",
+})
 
 export default function ProjetosPage() {
   const projetosFermento = projects.filter(p => p.fermentoRole === "Projetos Fermento");
