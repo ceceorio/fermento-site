@@ -36,9 +36,9 @@ export default function SistemaFermentoPage() {
 
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Plataforma Fermento" }]} />
       <main className="flex-1 flex flex-col">
-        <section className="relative px-4 py-32 md:px-6 min-h-[70vh] flex flex-col justify-center overflow-hidden">
+        <section className="relative px-4 py-16 md:py-28 md:px-6 min-h-[70vh] flex flex-col justify-center overflow-hidden">
           <div className="absolute inset-0 bg-fermento-graphite -z-10" />
           <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-fermento-yellow/10 to-transparent -z-10" />
           
@@ -57,7 +57,7 @@ export default function SistemaFermentoPage() {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6">
+        <section className="px-4 py-14 md:py-24 md:px-6">
           <div className="container mx-auto max-w-5xl space-y-16">
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
               {features.map((feature, index) => {

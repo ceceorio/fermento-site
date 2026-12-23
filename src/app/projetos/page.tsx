@@ -18,10 +18,10 @@ export default function ProjetosPage() {
 
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Projetos" }]} />
       <main className="flex-1 flex flex-col bg-fermento-black">
         {/* HEADER PROJETOS */}
-        <section className="px-4 py-32 md:px-6 border-b border-fermento-border bg-fermento-graphite relative overflow-hidden">
+        <section className="px-4 py-16 md:py-28 md:px-6 border-b border-fermento-border bg-fermento-graphite relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-fermento-black/40 to-transparent pointer-events-none" />
           <div className="container mx-auto max-w-4xl space-y-6 relative z-10">
             <h1 className="font-serif text-5xl md:text-7xl font-bold tracking-tight text-fermento-white text-balance">
@@ -34,7 +34,7 @@ export default function ProjetosPage() {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6">
+        <section className="px-4 py-14 md:py-24 md:px-6">
           <div className="container mx-auto max-w-6xl space-y-24">
 
             {/* 1. Projetos Fermento */}

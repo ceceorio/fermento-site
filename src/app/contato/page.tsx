@@ -14,9 +14,9 @@ export const metadata = metaPagina({
 export default function ContatoPage() {
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Contato" }]} />
       <main className="flex-1 flex flex-col">
-        <section className="px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
           <div className="container mx-auto max-w-4xl space-y-6">
             <h1 className="font-serif text-5xl md:text-6xl font-bold tracking-tight text-fermento-white">
               Entre em <span className="text-fermento-yellow italic">Contato</span>
@@ -27,7 +27,7 @@ export default function ContatoPage() {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6">
+        <section className="px-4 py-14 md:py-24 md:px-6">
           <div className="container mx-auto max-w-5xl">
             <div className="grid md:grid-cols-[1fr_2fr] gap-12 lg:gap-24">
               

@@ -14,10 +14,10 @@ export const metadata = metaPagina({
 export default function SobrePage() {
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Sobre a Fermento" }]} />
       <main className="flex-1 flex flex-col bg-fermento-black">
         {/* HERO SOBRE */}
-        <section className="px-4 py-32 md:px-6 border-b border-fermento-border bg-fermento-graphite relative overflow-hidden">
+        <section className="px-4 py-16 md:py-28 md:px-6 border-b border-fermento-border bg-fermento-graphite relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-fermento-black/40 to-transparent pointer-events-none" />
           <div className="container mx-auto max-w-4xl space-y-8 relative z-10">
             <h1 className="font-serif text-5xl md:text-7xl font-bold tracking-tight text-fermento-white text-balance">
@@ -50,7 +50,7 @@ export default function SobrePage() {
         </section>
 
         {/* METODOLOGIA */}
-        <section className="px-4 py-32 md:px-6">
+        <section className="px-4 py-16 md:py-28 md:px-6">
           <div className="container mx-auto max-w-5xl space-y-16">
             <h2 className="font-serif text-4xl md:text-5xl font-medium tracking-tight text-fermento-white text-balance">
               Uma metodologia estruturada para <span className="text-fermento-yellow italic">transformar ideias</span> em programas financiáveis.
@@ -68,7 +68,7 @@ export default function SobrePage() {
         </section>
 
         {/* ÉTICA E IMPACTO */}
-        <section className="bg-fermento-yellow text-fermento-black px-4 py-32 md:px-6">
+        <section className="bg-fermento-yellow text-fermento-black px-4 py-16 md:py-28 md:px-6">
           <div className="container mx-auto max-w-4xl space-y-8">
             <h2 className="font-serif text-4xl md:text-5xl font-medium text-balance">
               Gestão, Transparência e Impacto

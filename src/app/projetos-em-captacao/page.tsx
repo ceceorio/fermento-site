@@ -14,10 +14,10 @@ export const metadata = metaPagina({
 export default function ProjetosEmCaptacaoPage() {
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Em captação" }]} />
       <main className="flex-1 flex flex-col">
         {/* HERO */}
-        <section className="px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
           <div className="container mx-auto max-w-4xl space-y-6">
             <h1 className="font-serif text-5xl md:text-6xl font-bold tracking-tight text-fermento-white">
               Projetos em <span className="text-fermento-yellow italic">Captação</span>
@@ -32,7 +32,7 @@ export default function ProjetosEmCaptacaoPage() {
         </section>
 
         {/* PROJETOS */}
-        <section className="px-4 py-24 md:px-6">
+        <section className="px-4 py-14 md:py-24 md:px-6">
           <div className="container mx-auto max-w-5xl space-y-10">
             {captacaoProjects.map((project) => (
               <div
@@ -118,7 +118,7 @@ export default function ProjetosEmCaptacaoPage() {
         </section>
 
         {/* CONTRAPARTIDAS */}
-        <section className="px-4 py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border">
           <div className="container mx-auto max-w-4xl space-y-6">
             <h2 className="font-serif text-3xl md:text-4xl font-medium text-fermento-white">
               Apoio que transforma
