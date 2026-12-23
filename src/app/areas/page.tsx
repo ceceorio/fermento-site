@@ -13,9 +13,9 @@ export const metadata = metaPagina({
 export default function AreasPage() {
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Áreas de atuação" }]} />
       <main className="flex-1 flex flex-col">
-        <section className="px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
           <div className="container mx-auto max-w-4xl space-y-6">
             <h1 className="font-serif text-5xl md:text-6xl font-bold tracking-tight text-fermento-white">
               Áreas de <span className="text-fermento-yellow italic">Atuação</span>
@@ -26,7 +26,7 @@ export default function AreasPage() {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6">
+        <section className="px-4 py-14 md:py-24 md:px-6">
           <div className="container mx-auto max-w-5xl">
             <div className="grid gap-6 sm:grid-cols-2">
               {areas.map((area) => (
