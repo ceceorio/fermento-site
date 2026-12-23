@@ -21,7 +21,9 @@ export const metadata = metaPagina({
 
 export default function Home() {
   // Filter projects by role
-  const projetosFermento = projects.filter(p => p.fermentoRole === "Projetos Fermento");
+  // vitrine da home, escolhida a dedo (a lista completa fica em /projetos)
+  const vitrine = ["essas-mulheres-teatro-musical", "a-efemera-beleza-das-flores", "batalha-das-divas"];
+  const projetosFermento = vitrine.flatMap(slug => projects.filter(p => p.slug === slug));
   const instituicoes = projects.filter(p => p.fermentoRole === "Instituições sob Gestão");
   const projetosParceria = projects.filter(p => p.fermentoRole === "Projetos em Parceria");
 
@@ -83,7 +85,7 @@ export default function Home() {
         <HeroCarousel />
 
         {/* O QUE FAZEMOS */}
-        <section className="px-4 py-32 md:px-6 border-b border-fermento-border bg-fermento-graphite">
+        <section className="px-4 py-16 md:py-28 md:px-6 border-b border-fermento-border bg-fermento-graphite">
           <div className="container mx-auto space-y-16">
             <div className="space-y-4 max-w-3xl">
               <h2 className="font-serif text-4xl md:text-5xl font-medium text-fermento-white">
@@ -116,7 +118,7 @@ export default function Home() {
         </section>
 
         {/* ECOSSISTEMA FERMENTO */}
-        <section id="ecossistema" className="px-4 py-32 md:px-6 border-t border-fermento-border bg-fermento-graphite">
+        <section id="ecossistema" className="px-4 py-16 md:py-28 md:px-6 border-t border-fermento-border bg-fermento-graphite">
           <div className="container mx-auto space-y-24">
             
             <div className="max-w-4xl space-y-6">
@@ -198,14 +200,14 @@ export default function Home() {
             
             <div className="pt-12 text-center">
               <Button size="lg" variant="outline" asChild>
-                <Link href="/projetos">Acessar todos os projetos do Ecossistema</Link>
+                <Link href="/projetos">Ver todos os projetos</Link>
               </Button>
             </div>
           </div>
         </section>
 
         {/* COMO ATUAMOS */}
-        <section className="bg-fermento-graphite border-y border-fermento-border px-4 py-32 md:px-6">
+        <section className="bg-fermento-graphite border-y border-fermento-border px-4 py-16 md:py-28 md:px-6">
           <div className="container mx-auto space-y-16">
             <div className="space-y-4 max-w-2xl">
               <h2 className="font-serif text-4xl md:text-5xl font-medium text-fermento-white">
@@ -226,7 +228,7 @@ export default function Home() {
         </section>
 
         {/* PUBLICAÇÕES */}
-        <section className="px-4 py-32 md:px-6">
+        <section className="px-4 py-16 md:py-28 md:px-6">
           <div className="container mx-auto space-y-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-4 max-w-2xl">
@@ -242,8 +244,8 @@ export default function Home() {
               </Button>
             </div>
             
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {publications.slice(0, 3).map((pub) => (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+              {publications.slice(0, 4).map((pub) => (
                 <PublicationCard key={pub.id} {...pub} />
               ))}
             </div>
@@ -251,7 +253,7 @@ export default function Home() {
         </section>
 
         {/* CONTATO */}
-        <section className="px-4 py-32 md:px-6 text-center border-t border-fermento-border bg-fermento-graphite">
+        <section className="px-4 py-16 md:py-28 md:px-6 text-center border-t border-fermento-border bg-fermento-graphite">
           <div className="container mx-auto max-w-3xl space-y-8">
             <h2 className="font-serif text-4xl md:text-5xl font-medium text-fermento-white text-balance">
               {siteContent.contato.title}

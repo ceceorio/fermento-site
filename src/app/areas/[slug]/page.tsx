@@ -37,9 +37,9 @@ export default async function AreaDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Áreas de atuação", href: "/areas" }, { nome: area.title }]} />
       <main className="flex-1 flex flex-col">
-        <section className="px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
           <div className="container mx-auto max-w-4xl space-y-8">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-fermento-black border border-fermento-yellow text-fermento-yellow">
               <Icon size={32} />
@@ -54,7 +54,7 @@ export default async function AreaDetailPage({ params }: { params: Promise<{ slu
         </section>
 
         {relatedProjects.length > 0 && (
-          <section className="px-4 py-24 md:px-6">
+          <section className="px-4 py-14 md:py-24 md:px-6">
             <div className="container mx-auto space-y-12 max-w-5xl">
               <h2 className="font-serif text-3xl md:text-4xl font-medium text-fermento-white">
                 Projetos Relacionados
@@ -75,7 +75,7 @@ export default async function AreaDetailPage({ params }: { params: Promise<{ slu
           </section>
         )}
 
-        <section className="px-4 py-24 md:px-6 bg-fermento-yellow text-fermento-black text-center">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-yellow text-fermento-black text-center">
           <div className="container mx-auto max-w-3xl space-y-8">
             <h2 className="font-serif text-3xl md:text-4xl font-medium text-balance">
               Tem um projeto nessa área?

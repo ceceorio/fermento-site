@@ -18,7 +18,7 @@ export const metadata = metaPagina({
 export default function LeisIncentivoPage() {
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Leis de incentivo" }]} />
       <main className="flex-1 flex flex-col bg-fermento-black text-fermento-white scroll-smooth">
         
         {/* 1. HERO / ABERTURA */}
@@ -60,7 +60,7 @@ export default function LeisIncentivoPage() {
         </section>
 
         {/* INTRODUÇÃO GERAL */}
-        <section className="px-4 py-24 md:px-6 bg-fermento-black">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-black">
           <div className="container mx-auto max-w-4xl space-y-12">
             <h2 className="font-serif text-4xl md:text-5xl font-medium tracking-tight text-balance text-center">
               O que são Leis de Incentivo à Cultura?
@@ -80,7 +80,7 @@ export default function LeisIncentivoPage() {
         </section>
 
         {/* BLOCO 1 – LEI ROUANET */}
-        <section id="rouanet" className="px-4 py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border scroll-mt-32">
+        <section id="rouanet" className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border scroll-mt-32">
           <div className="container mx-auto max-w-4xl space-y-12">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-fermento-charcoal border border-fermento-border text-sm font-medium">
@@ -88,7 +88,7 @@ export default function LeisIncentivoPage() {
                 Esfera Federal
               </div>
               <h2 className="font-serif text-5xl font-bold tracking-tight">Lei Rouanet — Incentivo Federal via Imposto de Renda</h2>
-              <p className="text-xl text-fermento-gray leading-relaxed">
+              <div className="text-xl text-fermento-gray leading-relaxed">
                 A Lei Rouanet é o principal mecanismo federal de incentivo fiscal à cultura. Por meio dela, projetos culturais aprovados pelo Ministério da Cultura podem receber patrocínio de pessoas físicas e empresas tributadas pelo 
                 <details className="relative inline-block ml-1 group">
                   <summary className="cursor-pointer text-fermento-yellow underline decoration-dashed decoration-1 underline-offset-4 hover:text-fermento-white transition-colors">Lucro Real</summary>
@@ -102,7 +102,7 @@ export default function LeisIncentivoPage() {
                   </div>
                 </details>
                 , com dedução no Imposto de Renda devido.
-              </p>
+              </div>
             </div>
 
             <div className="bg-fermento-charcoal rounded-xl border border-fermento-border p-8 space-y-6">
@@ -202,7 +202,7 @@ export default function LeisIncentivoPage() {
         </section>
 
         {/* BLOCO 2 – ICMS RJ */}
-        <section id="icms-rj" className="px-4 py-24 md:px-6 bg-fermento-black border-t border-fermento-border scroll-mt-32">
+        <section id="icms-rj" className="px-4 py-14 md:py-24 md:px-6 bg-fermento-black border-t border-fermento-border scroll-mt-32">
           <div className="container mx-auto max-w-4xl space-y-12">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-fermento-graphite border border-fermento-border text-sm font-medium">
@@ -276,7 +276,7 @@ export default function LeisIncentivoPage() {
         </section>
 
         {/* BLOCO 3 – ISS RIO */}
-        <section id="iss-rio" className="px-4 py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border scroll-mt-32">
+        <section id="iss-rio" className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border scroll-mt-32">
           <div className="container mx-auto max-w-4xl space-y-12">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-fermento-charcoal border border-fermento-border text-sm font-medium">
@@ -327,7 +327,7 @@ export default function LeisIncentivoPage() {
         </section>
 
         {/* TABELA COMPARATIVA GERAL */}
-        <section id="comparativo" className="px-4 py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border scroll-mt-32">
+        <section id="comparativo" className="px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-t border-fermento-border scroll-mt-32">
           <div className="container mx-auto max-w-6xl space-y-12">
             <div className="text-center space-y-4 max-w-3xl mx-auto">
               <h2 className="font-serif text-4xl md:text-5xl font-medium">Comparativo dos Mecanismos</h2>
@@ -372,7 +372,7 @@ export default function LeisIncentivoPage() {
         </section>
 
         {/* SEÇÃO COMO A FERMENTO PODE AJUDAR */}
-        <section className="px-4 py-24 md:px-6 bg-fermento-black border-y border-fermento-border relative overflow-hidden">
+        <section className="px-4 py-14 md:py-24 md:px-6 bg-fermento-black border-y border-fermento-border relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-fermento-yellow/5 rounded-full blur-[100px] pointer-events-none" />
           
           <div className="container mx-auto max-w-5xl">

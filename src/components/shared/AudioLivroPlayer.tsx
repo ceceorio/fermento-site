@@ -264,7 +264,7 @@ export function AudioLivroPlayer({ slug, titulo, autores, capa }: { slug: string
   )
 
   return (
-    <section id="audiolivro" className="px-4 py-16 md:px-6 border-b border-fermento-border bg-fermento-black scroll-mt-20">
+    <section id="audiolivro" className="px-4 py-16 md:px-6 border-b border-fermento-border bg-fermento-black scroll-mt-32">
       <div className="container mx-auto max-w-4xl space-y-8">
         {/* CABEÇALHO */}
         <div className="space-y-3">

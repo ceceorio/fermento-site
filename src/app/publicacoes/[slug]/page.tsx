@@ -9,6 +9,8 @@ import { ContadorLeitores } from "@/components/shared/ContadorLeitores"
 import { AudioLivroPlayer } from "@/components/shared/AudioLivroPlayer"
 import { AudioLivroAtalho } from "@/components/shared/AudioLivroAtalho"
 import Link from "next/link"
+import { NavPagina } from "@/components/shared/NavPagina"
+import { PublicationCard } from "@/components/shared/PublicationCard"
 import { metaPagina } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,15 +45,18 @@ export default async function PublicationDetailPage({ params }: { params: Promis
     notFound()
   }
 
+  const posicao = publications.indexOf(publication)
+  const outras = [1, 2, 3, 4].map((n) => publications[(posicao + n) % publications.length])
+
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Publicações", href: "/publicacoes" }, { nome: publication.title }]} />
       <main className="flex-1 flex flex-col">
         <section
           className={
             publication.heroImage
               ? "relative overflow-hidden border-b border-fermento-border bg-fermento-black lg:min-h-[640px] lg:flex lg:items-center"
-              : "px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border"
+              : "px-4 py-14 md:py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border"
           }
         >
           {publication.heroImage && (
@@ -137,6 +142,17 @@ export default async function PublicationDetailPage({ params }: { params: Promis
         </section>
 
         {publication.audiolivro && (
+          <NavPagina
+            itens={[
+              { id: "audiolivro", nome: "Ouvir" },
+              { id: "sobre-o-livro", nome: "Sobre o livro" },
+              { id: "baixar", nome: "Baixar o ebook" },
+              { id: "outras", nome: "Outros livros" },
+            ]}
+          />
+        )}
+
+        {publication.audiolivro && (
           <AudioLivroPlayer
             slug={publication.slug}
             titulo={publication.title}
@@ -145,7 +161,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
           />
         )}
 
-        <section className="px-4 py-24 md:px-6">
+        <section id="sobre-o-livro" className="scroll-mt-32 px-4 py-14 md:py-20 md:px-6">
           <div className="container mx-auto max-w-6xl">
             <div className="flex flex-col lg:flex-row gap-12">
               {/* Sidebar (Capa e Ficha Técnica) */}
@@ -165,7 +181,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                   <div className="bg-fermento-charcoal border border-fermento-border rounded-lg p-6 space-y-4">
                     <h3 className="font-serif text-xl text-fermento-yellow border-b border-fermento-border pb-2">Ficha Técnica</h3>
                     <dl className="space-y-3 text-sm">
-                      {Object.entries(publication.details).map(([key, value]) => (
+                      {Object.entries(publication.details).filter(([, v]) => v !== "Dados em atualização").map(([key, value]) => (
                         <div key={key}>
                           <dt className="text-fermento-gray font-medium">{key}</dt>
                           <dd className="text-fermento-white mt-1 leading-relaxed">{value as string}</dd>
@@ -182,7 +198,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                   {publication.summary}
                 </p>
                 {publication.fileType === "epub" ? (
-                  <div className="not-prose space-y-6 mt-8 p-6 md:p-8 bg-fermento-charcoal border border-fermento-border rounded-lg">
+                  <div id="baixar" className="not-prose scroll-mt-36 space-y-6 mt-8 p-6 md:p-8 bg-fermento-charcoal border border-fermento-border rounded-lg">
                     <h3 className="font-serif text-2xl text-fermento-white">Baixe o livro gratuitamente</h3>
                     <p className="text-fermento-gray leading-relaxed">
                       eBook em formato EPUB. No iPhone e no iPad, abre direto no app Livros. No Android, use o Google Play Livros ou outro leitor de EPUB. No computador, abre no Livros (Mac), no Calibre ou no Thorium.
@@ -239,6 +255,20 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                   </div>
                 )}
               </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="outras" className="scroll-mt-32 border-t border-fermento-border px-4 py-14 md:px-6 md:py-20">
+          <div className="container mx-auto max-w-6xl space-y-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="font-serif text-3xl text-fermento-white">Outros livros</h2>
+              <Link href="/publicacoes" className="text-fermento-yellow underline-offset-4 hover:underline">Ver todas as publicações</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+              {outras.map((pub) => (
+                <PublicationCard key={pub.id} {...pub} />
+              ))}
             </div>
           </div>
         </section>

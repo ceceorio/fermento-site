@@ -49,7 +49,7 @@ export default async function RadarArticlePage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Radar Fermento", href: "/radar" }, { nome: item.title }]} />
       <main className="flex-1 flex flex-col bg-fermento-black">
         <article className="px-4 py-16 md:py-24 md:px-6">
           <div className="container mx-auto max-w-3xl space-y-12">
