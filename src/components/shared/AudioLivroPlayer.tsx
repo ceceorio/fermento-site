@@ -280,7 +280,7 @@ export function AudioLivroPlayer({ slug, titulo, autores, capa }: { slug: string
             <p className="inline-flex items-center gap-2 text-sm text-fermento-gray">
               <Users size={16} className="text-fermento-yellow" />
               <span>
-                <strong className="text-fermento-white">{ouvintes.toLocaleString("pt-BR")}</strong> pessoas já ouviram este livro
+                <strong className="text-fermento-white">{ouvintes.toLocaleString("pt-BR")}</strong> pessoas já ouviram ou baixaram o audiolivro
               </span>
             </p>
           )}

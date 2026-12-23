@@ -64,7 +64,14 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                     className="inline-flex items-center justify-center rounded-md border border-fermento-yellow px-6 py-4 text-base font-bold text-fermento-yellow hover:bg-fermento-yellow hover:text-fermento-black"
                   />
                 )}
-                {publication.contador && <ContadorLeitores slug={publication.slug} />}
+              </div>
+            )}
+
+            {publication.contador && (
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+                <ContadorLeitores slug={publication.slug} />
+                {publication.fileType === "epub" && <ContadorLeitores slug={publication.slug} tipo="ebook" registrar={false} />}
+                {publication.audiolivro && <ContadorLeitores slug={publication.slug} tipo="audio" registrar={false} />}
               </div>
             )}
           </div>

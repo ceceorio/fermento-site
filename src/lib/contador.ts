@@ -50,12 +50,14 @@ export function publicacaoComContador(slug: string) {
 }
 
 // Cada publicação tem um contador de leitores e, se tiver audiolivro, um de ouvintes.
-export type TipoContagem = "leitura" | "audio"
+// leitura = pessoas que acessaram a página; ebook = pessoas que baixaram o ebook;
+// audio = pessoas que ouviram ou baixaram o audiolivro. Cada pessoa conta uma vez em cada um.
+export type TipoContagem = "leitura" | "ebook" | "audio"
 export function chaveDeContagem(slug: string, tipo: TipoContagem = "leitura") {
-  return tipo === "audio" ? `${slug}__audio` : slug
+  return tipo === "audio" ? `${slug}__audio` : tipo === "ebook" ? `${slug}__ebook` : slug
 }
 export function tipoDaUrl(valor: string | null): TipoContagem {
-  return valor === "audio" ? "audio" : "leitura"
+  return valor === "audio" ? "audio" : valor === "ebook" ? "ebook" : "leitura"
 }
 
 export function ehRobo(userAgent: string | null) {

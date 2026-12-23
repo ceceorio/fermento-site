@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { existsSync } from "fs"
 import path from "path"
-import { cookieOpcoes, ehRobo, nomeCookie, publicacaoComContador, redirecionar, registrar } from "@/lib/contador"
+import { chaveDeContagem, cookieOpcoes, ehRobo, nomeCookie, publicacaoComContador, redirecionar, registrar } from "@/lib/contador"
 
 export const dynamic = "force-dynamic"
 
@@ -18,10 +18,17 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
   const res = new NextResponse(null, { status: 302, headers: { Location: destino, "Cache-Control": "no-store" } })
   if (!ehRobo(request.headers.get("user-agent"))) {
+    // quem baixa também conta como quem acessou o livro
     const cookie = nomeCookie(slug)
     const jaContada = request.cookies.has(cookie)
     await registrar(slug, "download", jaContada)
     if (!jaContada) res.cookies.set(cookie, "1", cookieOpcoes)
+    // contador separado: pessoas que baixaram o ebook
+    const chaveEbook = chaveDeContagem(slug, "ebook")
+    const cookieEbook = nomeCookie(chaveEbook)
+    const jaBaixou = request.cookies.has(cookieEbook)
+    await registrar(chaveEbook, "download", jaBaixou)
+    if (!jaBaixou) res.cookies.set(cookieEbook, "1", cookieOpcoes)
   }
   return res
 }
