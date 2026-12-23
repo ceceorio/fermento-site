@@ -1,4 +1,5 @@
 import { siteContent } from "@/content/site"
+import { metaPagina } from "@/lib/seo"
 import { areas } from "@/content/areas"
 import { projects } from "@/content/projects"
 import { publications } from "@/content/publications"
@@ -11,6 +12,12 @@ import Link from "next/link"
 import Image from "next/image"
 import Script from "next/script"
 import { HeroCarousel } from "@/components/shared/HeroCarousel"
+
+export const metadata = metaPagina({
+  titulo: "Fermento Cultural — gestão sociocultural, projetos e territórios criativos",
+  descricao: siteContent.hero.subtitle,
+  caminho: "/",
+})
 
 export default function Home() {
   // Filter projects by role

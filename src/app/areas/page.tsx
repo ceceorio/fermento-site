@@ -1,7 +1,14 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { AreaCard } from "@/components/shared/AreaCard"
 import { areas } from "@/content/areas"
+
+export const metadata = metaPagina({
+  titulo: "Áreas de atuação",
+  descricao: "Gestão sociocultural e leis de incentivo, cultura e território, educação e juventudes, ESG e impacto, tecnologia e inteligência cultural.",
+  caminho: "/areas",
+})
 
 export default function AreasPage() {
   return (

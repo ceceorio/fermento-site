@@ -1,4 +1,5 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import { siteContent } from "@/content/site"
@@ -13,6 +14,12 @@ import {
   MessageSquare, 
   BrainCircuit 
 } from "lucide-react"
+
+export const metadata = metaPagina({
+  titulo: "Plataforma Fermento: gestão sociocultural em rede",
+  descricao: "Um ambiente digital criado para organizar a gestão de projetos culturais e sociais.",
+  caminho: "/sistema-fermento",
+})
 
 export default function SistemaFermentoPage() {
   const features = [
