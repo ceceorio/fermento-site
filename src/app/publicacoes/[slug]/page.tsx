@@ -28,15 +28,41 @@ export default async function PublicationDetailPage({ params }: { params: Promis
     <>
       <Header />
       <main className="flex-1 flex flex-col">
-        <section className="px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
-          <div className="container mx-auto max-w-4xl grid gap-10 lg:grid-cols-[1fr_240px] lg:items-center">
-          <div className="space-y-8 min-w-0">
+        <section
+          className={
+            publication.heroImage
+              ? "relative overflow-hidden border-b border-fermento-border bg-fermento-black lg:min-h-[640px] lg:flex lg:items-center"
+              : "px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border"
+          }
+        >
+          {publication.heroImage && (
+            <>
+              {/* celular: a arte vira uma faixa no topo, recortada no pintor */}
+              <div className="relative lg:hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={publication.heroImage} alt="" className="w-full aspect-[4/3] object-cover object-[82%_center]" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-fermento-black to-transparent" />
+              </div>
+              {/* computador: a arte ocupa o fundo inteiro e o texto fica sobre a parte ainda não pintada */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={publication.heroImage} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-center lg:block" />
+              <div className="absolute inset-0 hidden bg-gradient-to-r from-fermento-black/85 via-fermento-black/40 to-transparent lg:block" />
+            </>
+          )}
+          <div
+            className={
+              publication.heroImage
+                ? "relative z-10 container mx-auto max-w-4xl px-4 pb-14 -mt-10 md:px-6 lg:mt-0 lg:py-24"
+                : "container mx-auto max-w-4xl grid gap-10 lg:grid-cols-[1fr_240px] lg:items-center"
+            }
+          >
+          <div className={publication.heroImage ? "space-y-8 max-w-xl" : "space-y-8 min-w-0"}>
             <div className="flex items-center gap-2 text-fermento-yellow text-sm font-medium uppercase tracking-wider">
               <BookOpen size={18} />
               {publication.category}
             </div>
             
-            <h1 className="font-serif text-4xl md:text-6xl font-bold tracking-tight text-fermento-white text-balance">
+            <h1 className="font-serif text-4xl md:text-6xl font-bold tracking-tight text-fermento-white text-balance [text-shadow:0_2px_24px_rgba(0,0,0,0.6)]">
               {publication.title}
             </h1>
 
@@ -62,7 +88,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                 {publication.audiolivro && (
                   <AudioLivroAtalho
                     slug={publication.slug}
-                    className="inline-flex items-center justify-center rounded-md border border-fermento-yellow px-6 py-4 text-base font-bold text-fermento-yellow hover:bg-fermento-yellow hover:text-fermento-black"
+                    className="inline-flex items-center justify-center rounded-md border border-fermento-yellow bg-fermento-black/60 backdrop-blur-sm px-6 py-4 text-base font-bold text-fermento-yellow hover:bg-fermento-yellow hover:text-fermento-black"
                   />
                 )}
               </div>
@@ -78,7 +104,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
           </div>
 
           {/* capa ao lado do título (no celular ela aparece mais abaixo, junto da ficha técnica) */}
-          {publication.coverImage && (
+          {publication.coverImage && !publication.heroImage && (
             <div className="hidden lg:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -106,7 +132,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
               {/* Sidebar (Capa e Ficha Técnica) */}
               <aside className="w-full lg:w-1/3 flex-shrink-0 space-y-8">
                 {publication.coverImage && (
-                  <div className="relative w-full aspect-[3/4] overflow-hidden rounded-lg border border-fermento-border shadow-2xl bg-fermento-black lg:hidden">
+                  <div className={`relative w-full aspect-[3/4] overflow-hidden rounded-lg border border-fermento-border shadow-2xl bg-fermento-black ${publication.heroImage ? "" : "lg:hidden"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img 
                       src={publication.coverImage} 

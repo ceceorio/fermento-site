@@ -14,6 +14,7 @@ export const publications = [
     fileUrl: "/livros/a-ultima-tela-de-um-verao-carioca.epub",
     downloadMirror: "https://drive.usercontent.google.com/download?id=1q4xSd9CcIEHQYYEA9PyiQmuFqQA1VN8a&export=download",
     coverImage: "https://lh3.googleusercontent.com/d/1hi9bYhB5TnuQEzAofI29sos9OTYanLsP=w1000",
+    heroImage: "https://lh3.googleusercontent.com/d/1uQ-F2JAXNxvcNmXBTeyf7htedBOgFNMD=w2000",
     contentWarning: "Este livro contém linguagem explícita, cenas de sexo, uso de drogas, menções a abuso sexual na adolescência, ideação suicida, internação psiquiátrica e homofobia religiosa.",
     details: {
       "Ano": "2026 · 1ª edição",
