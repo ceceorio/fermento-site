@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { radarItems } from "@/content/radar"
 import type { Metadata } from "next"
+import { metaPagina } from "@/lib/seo"
 
 interface PageProps {
   params: Promise<{
@@ -22,10 +23,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  return {
-    title: `${item.title} | Radar Fermento`,
-    description: item.summary,
-  }
+  return metaPagina({
+    titulo: item.title,
+    descricao: item.summary,
+    caminho: `/radar/${item.slug}`,
+    tipo: "article",
+  })
 }
 
 export function generateStaticParams() {

@@ -1,8 +1,15 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import { siteContent } from "@/content/site"
 import { Mail, Phone } from "lucide-react"
+
+export const metadata = metaPagina({
+  titulo: "Contato",
+  descricao: "Fale com a Fermento Cultural e vamos estruturar o próximo projeto com método, memória e impacto.",
+  caminho: "/contato",
+})
 
 export default function ContatoPage() {
   return (
