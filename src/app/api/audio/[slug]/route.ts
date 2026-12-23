@@ -12,6 +12,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   const base = `/api/audio/${slug}/arquivo`
   return NextResponse.json(
     {
+      isbn: m.isbn ?? null,
       narracao: m.narracao ?? null,
       creditos: m.creditos ?? [],
       capitulos: m.capitulos.map((c) => ({

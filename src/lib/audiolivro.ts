@@ -1,8 +1,8 @@
 import { promises as fs, createWriteStream, createReadStream } from "fs"
+import crypto from "crypto"
 import path from "path"
 import { Readable } from "stream"
 import { once } from "events"
-import { pipeline } from "stream/promises"
 import { publications } from "@/content/publications"
 import { pasta } from "@/lib/contador"
 
@@ -21,18 +21,22 @@ export type Capitulo = {
 export type Manifest = {
   slug: string
   atualizadoEm: string
+  isbn?: string
   narracao?: string
   creditos?: { funcao: string; nome: string }[]
   capitulos: Capitulo[]
   completo?: { arquivo: string; bytes: number; duracao: number }
 }
 
-export type CapituloImportacao = { id: string; titulo: string; url: string; duracao: number; arquivo?: string }
+// Cada arquivo pode vir inteiro (url) ou em pedaços (partes), que o servidor emenda e confere pelo sha256.
+export type FonteArquivo = { url?: string; partes?: string[]; sha256?: string }
+export type CapituloImportacao = FonteArquivo & { id: string; titulo: string; duracao: number; arquivo?: string }
 export type PedidoImportacao = {
   capitulos: CapituloImportacao[]
+  completo?: FonteArquivo & { arquivo?: string; duracao: number }
+  isbn?: string
   narracao?: string
   creditos?: { funcao: string; nome: string }[]
-  gerarCompleto?: boolean
 }
 
 const HOSTS_PERMITIDOS = ["drive.usercontent.google.com", "drive.google.com", "docs.google.com", "github.com", "objects.githubusercontent.com", "raw.githubusercontent.com"]
@@ -107,23 +111,67 @@ function urlValida(u: string) {
   }
 }
 
-async function baixar(url: string, destino: string) {
-  const r = await fetch(url, { redirect: "follow" })
-  if (!r.ok || !r.body) throw new Error(`download falhou (${r.status}) ${url}`)
-  const tipo = r.headers.get("content-type") ?? ""
-  if (tipo.includes("text/html")) throw new Error(`o link devolveu uma página em vez do arquivo: ${url}`)
+async function sha256De(caminho: string) {
+  const h = crypto.createHash("sha256")
+  for await (const pedaco of createReadStream(caminho)) h.update(pedaco as Buffer)
+  return h.digest("hex")
+}
+
+function urlsDe(f: FonteArquivo) {
+  return f.partes?.length ? f.partes : f.url ? [f.url] : []
+}
+
+// Baixa um arquivo (inteiro ou em partes), confere o sha256 e só então coloca no lugar.
+// Se o arquivo já está no servidor com o mesmo sha256, não baixa de novo.
+async function baixar(fonte: FonteArquivo, destino: string) {
+  if (fonte.sha256) {
+    try {
+      if ((await sha256De(destino)) === fonte.sha256) return (await fs.stat(destino)).size
+    } catch {
+      /* ainda não existe */
+    }
+  }
   const tmp = `${destino}.parcial`
-  await pipeline(Readable.fromWeb(r.body as import("stream/web").ReadableStream), createWriteStream(tmp))
+  const saida = createWriteStream(tmp)
+  try {
+    for (const url of urlsDe(fonte)) {
+      let r: Response | null = null
+      for (let tentativa = 1; tentativa <= 3; tentativa++) {
+        r = await fetch(url, { redirect: "follow" }).catch(() => null)
+        if (r?.ok && r.body && !(r.headers.get("content-type") ?? "").includes("text/html")) break
+        r = null
+        await new Promise((ok) => setTimeout(ok, 2000 * tentativa))
+      }
+      if (!r?.body) throw new Error(`não consegui baixar ${url}`)
+      for await (const pedaco of Readable.fromWeb(r.body as import("stream/web").ReadableStream)) {
+        if (!saida.write(pedaco)) await once(saida, "drain")
+      }
+    }
+  } finally {
+    await new Promise<void>((ok) => saida.end(() => ok()))
+  }
+  if (fonte.sha256) {
+    const h = await sha256De(tmp)
+    if (h !== fonte.sha256) {
+      await fs.rm(tmp, { force: true })
+      throw new Error(`arquivo chegou diferente do original (${path.basename(destino)})`)
+    }
+  }
   await fs.rename(tmp, destino)
   return (await fs.stat(destino)).size
 }
 
 export function validarPedido(p: PedidoImportacao): string | null {
   if (!p || !Array.isArray(p.capitulos) || p.capitulos.length === 0) return "nenhum capítulo"
+  const fontes: FonteArquivo[] = [...p.capitulos, ...(p.completo ? [p.completo] : [])]
   for (const c of p.capitulos) {
-    if (!c.id || !c.titulo || !c.url) return "capítulo sem id, título ou url"
-    if (!urlValida(c.url)) return `url não permitida: ${c.url}`
+    if (!c.id || !c.titulo) return "capítulo sem id ou título"
     if (c.arquivo && !/^[a-z0-9._-]+$/i.test(c.arquivo)) return `nome de arquivo inválido: ${c.arquivo}`
+  }
+  for (const f of fontes) {
+    const urls = urlsDe(f)
+    if (urls.length === 0) return "arquivo sem url"
+    for (const u of urls) if (!urlValida(u)) return `url não permitida: ${u}`
   }
   return null
 }
@@ -131,7 +179,8 @@ export function validarPedido(p: PedidoImportacao): string | null {
 export function iniciarImportacao(slug: string, pedido: PedidoImportacao) {
   const atual = estados.get(slug)
   if (atual?.rodando) return false
-  const estado: Estado = { rodando: true, etapa: "baixando", feitos: 0, total: pedido.capitulos.length, inicio: new Date().toISOString() }
+  const total = pedido.capitulos.length + (pedido.completo ? 1 : 0)
+  const estado: Estado = { rodando: true, etapa: "baixando", feitos: 0, total, inicio: new Date().toISOString() }
   estados.set(slug, estado)
 
   ;(async () => {
@@ -140,35 +189,25 @@ export function iniciarImportacao(slug: string, pedido: PedidoImportacao) {
     const capitulos: Capitulo[] = []
     for (const c of pedido.capitulos) {
       const arquivo = c.arquivo ?? `${c.id.replace(/[^a-z0-9-]/gi, "")}.mp3`
-      const bytes = await baixar(c.url, path.join(dir, arquivo))
+      estado.etapa = `baixando ${arquivo}`
+      const bytes = await baixar(c, path.join(dir, arquivo))
       capitulos.push({ id: c.id, titulo: c.titulo, arquivo, duracao: Math.round(c.duracao || 0), bytes })
       estado.feitos += 1
     }
 
     let completo: Manifest["completo"]
-    if (pedido.gerarCompleto !== false && capitulos.every((c) => c.arquivo.endsWith(".mp3"))) {
-      // MP3 sem cabeçalhos podem ser emendados byte a byte: vira o "audiolivro completo".
-      estado.etapa = "montando arquivo completo"
-      const destino = path.join(dir, "audiolivro-completo.mp3")
-      const tmp = `${destino}.parcial`
-      const saida = createWriteStream(tmp)
-      for (const c of capitulos) {
-        for await (const pedaco of createReadStream(path.join(dir, c.arquivo))) {
-          if (!saida.write(pedaco)) await once(saida, "drain")
-        }
-      }
-      await new Promise<void>((ok, falha) => saida.end((e?: Error | null) => (e ? falha(e) : ok())))
-      await fs.rename(tmp, destino)
-      completo = {
-        arquivo: "audiolivro-completo.mp3",
-        bytes: (await fs.stat(destino)).size,
-        duracao: capitulos.reduce((s, c) => s + c.duracao, 0),
-      }
+    if (pedido.completo) {
+      const arquivo = pedido.completo.arquivo ?? "audiolivro-completo.mp3"
+      estado.etapa = `baixando ${arquivo}`
+      const bytes = await baixar(pedido.completo, path.join(dir, arquivo))
+      completo = { arquivo, bytes, duracao: Math.round(pedido.completo.duracao || capitulos.reduce((s, c) => s + c.duracao, 0)) }
+      estado.feitos += 1
     }
 
     const manifest: Manifest = {
       slug,
       atualizadoEm: new Date().toISOString(),
+      isbn: pedido.isbn,
       narracao: pedido.narracao,
       creditos: pedido.creditos,
       capitulos,

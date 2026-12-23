@@ -19,7 +19,7 @@ export function AudioLivroAtalho({ slug, className }: { slug: string; className?
   if (!tem) return null
   return (
     <Link href={`/publicacoes/${slug}#audiolivro`} className={className}>
-      <Headphones className="mr-2 h-4 w-4" /> Ouvir o audiolivro
+      <Headphones className="mr-2 h-4 w-4" /> Ouvir o audiolivro grátis
     </Link>
   )
 }
