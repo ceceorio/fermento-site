@@ -48,10 +48,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <Header />
+      <Header trilha={[{ nome: "Projetos", href: "/projetos" }, { nome: project.title }]} />
       <main className="flex-1 flex flex-col">
         {/* HERO SECTION */}
-        <section className={`px-4 py-24 md:px-6 border-b border-fermento-border relative overflow-hidden ${project.id === 'queercode' ? 'bg-fermento-graphite' : 'bg-fermento-graphite'}`}>
+        <section className={`px-4 py-14 md:py-24 md:px-6 border-b border-fermento-border relative overflow-hidden ${project.id === 'queercode' ? 'bg-fermento-graphite' : 'bg-fermento-graphite'}`}>
           {project.id === 'queercode' && (
             <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-transparent to-pink-900/10 pointer-events-none" />
           )}
@@ -82,7 +82,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6">
+        <section className="px-4 py-14 md:py-24 md:px-6">
           <div className="container mx-auto max-w-5xl">
             <div className="grid lg:grid-cols-[1fr_320px] gap-12 lg:gap-16">
               
@@ -91,15 +91,19 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 
                 {/* COVER IMAGE */}
                 {project.coverImage && (
+                  <figure>
                   <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-fermento-border bg-fermento-charcoal">
                     <Image
                       src={project.coverImage}
-                      alt={`Capa do projeto ${project.title}`}
+                      alt={project.coverNote ? "" : `Capa do projeto ${project.title}`}
+                      unoptimized={project.coverImage.startsWith("http")}
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   </div>
+                  {project.coverNote && <figcaption className="mt-2 text-sm text-fermento-gray">{project.coverNote}</figcaption>}
+                  </figure>
                 )}
 
                 {/* VIDEO OR THUMBNAIL */}
