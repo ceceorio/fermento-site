@@ -1,164 +1,275 @@
 "use client"
 
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { publications } from '@/content/publications'
 
-const projects = [
+const livro = publications.find((p) => p.id === 'ultima-tela-verao')
+
+type Slide = {
+  id: string
+  title: string
+  text: string
+  href: string
+  cta: string
+  client: string
+  clientHref: string
+  /** cor de fundo enquanto a mídia carrega (ou em volta da arte) */
+  color: string
+  video?: string
+  poster?: string
+  image?: string
+  /** "arte": ilustração que já traz o título e não pode ser cortada */
+  layout?: 'arte'
+}
+
+// Destaques da home, na ordem em que aparecem. Manter no máximo 5.
+const slides: Slide[] = [
   {
-    id: 'disritmia',
-    slug: 'disritmia-fotografia-e-poesia',
-    title: 'Disritmia, Fotografia e Poesia',
+    id: 'ultima-tela',
+    title: 'A Última Tela de um Verão Carioca',
+    text: 'Um romance entre Ipanema e a Ilha da Gigoia. 1º lugar na capital no Edital Literatura do Rio ao RJ. Ebook e audiolivro gratuitos.',
+    href: '/publicacoes/a-ultima-tela-de-um-verao-carioca',
+    cta: 'Leia ou ouça grátis',
     client: 'Fermento Cultural',
     clientHref: '/sobre',
-    color: 'bg-zinc-800',
-    video: '/disritmia_video.mp4'
+    color: '#14110f',
+    image: livro?.heroImage,
+  },
+  {
+    id: 'essas-mulheres',
+    title: 'Essas Mulheres',
+    text: 'Teatro musical inédito sobre a vida e a obra da letrista Ana Terra, com cantoras-atrizes e banda ao vivo formada só por mulheres.',
+    href: '/projetos/essas-mulheres-teatro-musical',
+    cta: 'Conhecer o espetáculo',
+    client: 'Fermento Cultural',
+    clientHref: '/sobre',
+    color: '#F0E2D5',
+    image: '/essas-mulheres/capa.jpg',
+    layout: 'arte',
   },
   {
     id: 'escola-de-musica',
-    slug: 'escola-de-musica-casa-amarela-providencia',
     title: 'Escola de Música da Providência',
+    text: 'Formação musical gratuita para 110 jovens do Morro da Providência.',
+    href: '/projetos/escola-de-musica-casa-amarela-providencia',
+    cta: 'Conhecer a escola',
     client: 'Casa Amarela Providência',
     clientHref: '/projetos/casa-amarela-providencia',
-    color: 'bg-amber-950',
+    color: '#2a1606',
     video: '/escola-musica/hero.mp4',
-    poster: '/escola-musica/cover.jpg'
+    poster: '/escola-musica/cover.jpg',
   },
   {
     id: 'efemera',
-    slug: 'a-efemera-beleza-das-flores',
     title: 'A Efêmera Beleza das Flores',
+    text: 'Monólogo teatral que dá corpo e voz a Ayodele, mulher negra e periférica, entre o luto e a ancestralidade.',
+    href: '/projetos/a-efemera-beleza-das-flores',
+    cta: 'Conhecer o espetáculo',
     client: 'Fermento Cultural',
     clientHref: '/sobre',
-    color: 'bg-emerald-900',
-    video: '/efemeravideo.mp4'
+    color: '#12251c',
+    video: '/efemeravideo.mp4',
   },
-  {
-    id: 'queercode',
-    slug: 'queercode',
-    title: 'Queer Code Festival',
-    client: 'Fermento Cultural',
-    clientHref: '/sobre',
-    color: 'bg-purple-900',
-    video: '/queer.mp4'
-  },
-  {
-    id: 'arraia',
-    slug: 'arraia-doce-mel-show',
-    title: 'Arraiá Doce Mel Show',
-    client: 'Fermento Cultural',
-    clientHref: '/sobre',
-    color: 'bg-amber-900',
-    video: '/arraiasite.mp4'
-  }
 ]
 
+/** Só baixa o vídeo quando o slide aparece pela primeira vez, e pausa quando sai de cena. */
+function SlideVideo({ src, poster, active }: { src: string; poster?: string; active: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    if (!active) {
+      video.pause()
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!video.getAttribute('src')) video.src = src
+    video.play().catch(() => {})
+  }, [active, src])
+
+  return (
+    <video
+      ref={ref}
+      muted
+      loop
+      playsInline
+      preload="none"
+      poster={poster}
+      aria-hidden="true"
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  )
+}
+
 export function HeroCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 5000 })])
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
+    Autoplay({ delay: 7000, playOnInit: false, stopOnInteraction: true }),
+  ])
   const [selectedIndex, setSelectedIndex] = useState(0)
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev()
-  }, [emblaApi])
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext()
-  }, [emblaApi])
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return
-    setSelectedIndex(emblaApi.selectedScrollSnap())
-  }, [emblaApi, setSelectedIndex])
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     if (!emblaApi) return
-    onSelect()
-    emblaApi.on('select', onSelect)
-    emblaApi.on('reInit', onSelect)
-  }, [emblaApi, onSelect])
+    const autoplay = emblaApi.plugins().autoplay
+    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap())
+    const onPlay = () => setPlaying(true)
+    const onStop = () => setPlaying(false)
+
+    emblaApi.on('select', onSelect).on('reInit', onSelect)
+    emblaApi.on('autoplay:play', onPlay).on('autoplay:stop', onStop)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay?.play()
+
+    return () => {
+      emblaApi.off('select', onSelect).off('reInit', onSelect)
+      emblaApi.off('autoplay:play', onPlay).off('autoplay:stop', onStop)
+    }
+  }, [emblaApi])
+
+  const goTo = useCallback((move: 'prev' | 'next' | number) => {
+    if (!emblaApi) return
+    emblaApi.plugins().autoplay?.stop()
+    if (move === 'prev') emblaApi.scrollPrev()
+    else if (move === 'next') emblaApi.scrollNext()
+    else emblaApi.scrollTo(move)
+  }, [emblaApi])
+
+  const togglePlay = useCallback(() => {
+    const autoplay = emblaApi?.plugins().autoplay
+    if (!autoplay) return
+    if (autoplay.isPlaying()) autoplay.stop()
+    else autoplay.play()
+  }, [emblaApi])
+
+  const claro = slides[selectedIndex]?.layout === 'arte'
+  const controle = `flex h-11 w-11 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+    claro
+      ? 'border-fermento-black/30 text-fermento-black hover:bg-fermento-black/10 focus-visible:outline-fermento-black'
+      : 'border-white/30 bg-black/30 text-white hover:bg-black/60 focus-visible:outline-fermento-yellow'
+  }`
 
   return (
-    <div className="relative w-full overflow-hidden bg-fermento-black border-y border-fermento-border" ref={emblaRef}>
-      <div className="flex touch-pan-y">
-        {projects.map((project) => (
-          <div key={project.id} className="relative min-w-full flex-[0_0_100%]">
-            <div className="relative w-full h-[300px] md:h-[450px] lg:h-[550px] overflow-hidden group">
-              {/* Background Color or Video */}
-              <div className={`absolute inset-0 ${project.color} overflow-hidden transition-transform duration-700 group-hover:scale-105`}>
-
-                {project.video && (
-                  <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    poster={project.poster}
-                    className="absolute inset-0 w-full h-full object-cover opacity-80"
-                  >
-                    <source src={project.video} type="video/mp4" />
-                  </video>
+    <section
+      aria-roledescription="carrossel"
+      aria-label="Destaques da Fermento Cultural"
+      className="relative w-full overflow-hidden border-y border-fermento-border bg-fermento-black"
+    >
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex touch-pan-y">
+          {slides.map((slide, idx) => {
+            const active = idx === selectedIndex
+            const arte = slide.layout === 'arte'
+            return (
+              <div
+                key={slide.id}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${idx + 1} de ${slides.length}`}
+                inert={!active}
+                className="relative h-[600px] min-w-0 flex-[0_0_100%] overflow-hidden lg:h-[640px]"
+                style={{ backgroundColor: slide.color }}
+              >
+                {arte ? (
+                  <div className="flex h-full flex-col pb-24 lg:container lg:mx-auto lg:flex-row-reverse lg:items-center lg:gap-10 lg:px-6 lg:pb-16">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={slide.image}
+                      alt="Ilustração do espetáculo: Ana Terra ao centro, escrevendo, cercada por oito mulheres que cantam"
+                      className="mt-8 aspect-[4/3] w-full object-cover sm:aspect-[2/1] sm:max-h-[300px] sm:object-contain lg:mt-0 lg:aspect-[2/1] lg:max-h-none lg:w-[64%]"
+                    />
+                    <div className="space-y-6 px-6 text-fermento-black lg:w-[36%] lg:px-0">
+                      <h2 className="sr-only">{slide.title}</h2>
+                      <p className="max-w-md text-base leading-relaxed md:text-lg lg:text-2xl lg:leading-snug">{slide.text}</p>
+                      <SlideLinks slide={slide} dark />
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {slide.video && <SlideVideo src={slide.video} poster={slide.poster} active={active} />}
+                    {slide.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={slide.image} alt="" className="absolute inset-0 h-full w-full object-cover object-[82%_center] lg:object-center" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent lg:bg-gradient-to-r lg:from-black/90 lg:via-black/50" />
+                    <div className="container relative mx-auto flex h-full flex-col justify-end px-6 pb-24 lg:justify-center lg:pb-16">
+                      <div className="max-w-xl space-y-5 lg:space-y-6">
+                        <h2 className="text-balance font-serif text-4xl font-bold leading-[1.05] tracking-tight text-fermento-white md:text-5xl lg:text-6xl">
+                          {slide.title}
+                        </h2>
+                        <p className="max-w-lg text-base leading-relaxed text-fermento-white/90 md:text-lg">{slide.text}</p>
+                        <SlideLinks slide={slide} />
+                      </div>
+                    </div>
+                  </>
                 )}
-
-                <div className="absolute inset-0 bg-black/40 z-10" />
-
-                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center">
-                  <Link href={`/projetos/${project.slug}`} className="flex flex-col items-center">
-                    <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight text-center px-4 drop-shadow-xl max-w-5xl">
-                      {project.title}
-                    </h2>
-                  </Link>
-                  {project.client && (
-                    <Link
-                      href={project.clientHref || '/clientes-e-parceiros'}
-                      className="mt-3 text-xs md:text-sm uppercase tracking-widest text-white/80 hover:text-fermento-yellow transition-colors drop-shadow"
-                    >
-                      {project.client}
-                    </Link>
-                  )}
-                  <Link
-                    href={`/projetos/${project.slug}`}
-                    className="mt-6 text-fermento-yellow border border-fermento-yellow px-8 py-3 rounded-full text-sm font-medium hover:bg-fermento-yellow hover:text-fermento-black transition-colors shadow-lg backdrop-blur-sm hover:backdrop-blur-none"
-                  >
-                    Conhecer o projeto
-                  </Link>
-                </div>
               </div>
-            </div>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30">
+        <div className="container mx-auto flex items-center justify-between px-6">
+          <div className="pointer-events-auto -ml-2 flex">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => goTo(idx)}
+                className="group flex h-11 items-center px-2"
+                aria-label={`Ver destaque: ${slide.title}`}
+                aria-current={idx === selectedIndex}
+              >
+                <span
+                  className={`h-2 rounded-full transition-all ${
+                    idx === selectedIndex
+                      ? `w-8 ${claro ? 'bg-fermento-black' : 'bg-fermento-yellow'}`
+                      : `w-2 ${claro ? 'bg-fermento-black/35 group-hover:bg-fermento-black' : 'bg-white/50 group-hover:bg-white'}`
+                  }`}
+                />
+              </button>
+            ))}
           </div>
-        ))}
+          <div className="pointer-events-auto flex gap-2">
+            <button type="button" onClick={togglePlay} className={controle} aria-label={playing ? 'Pausar destaques' : 'Passar destaques automaticamente'}>
+              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            </button>
+            <button type="button" onClick={() => goTo('prev')} className={controle} aria-label="Destaque anterior">
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button type="button" onClick={() => goTo('next')} className={controle} aria-label="Próximo destaque">
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
       </div>
+    </section>
+  )
+}
 
-      {/* Navigation Arrows */}
-      <button
-        onClick={scrollPrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center bg-black/30 hover:bg-black/60 text-white rounded-full transition-colors backdrop-blur-sm border border-white/10"
-        aria-label="Anterior"
+function SlideLinks({ slide, dark = false }: { slide: Slide; dark?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Link
+        href={slide.href}
+        className={`inline-flex h-12 items-center rounded-md px-6 font-semibold transition-colors ${
+          dark
+            ? 'bg-fermento-black text-fermento-white hover:bg-fermento-charcoal'
+            : 'bg-fermento-yellow text-fermento-black hover:bg-fermento-white'
+        }`}
       >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
-      <button
-        onClick={scrollNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center bg-black/30 hover:bg-black/60 text-white rounded-full transition-colors backdrop-blur-sm border border-white/10"
-        aria-label="Próximo"
+        {slide.cta}
+      </Link>
+      <Link
+        href={slide.clientHref}
+        className={`text-sm underline-offset-4 hover:underline ${dark ? 'text-fermento-black/75' : 'text-fermento-white/85'}`}
       >
-        <ChevronRight className="w-6 h-6" />
-      </button>
-
-      {/* Dots */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex gap-3">
-        {projects.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => emblaApi?.scrollTo(idx)}
-            className={`h-2 rounded-full transition-all ${
-              idx === selectedIndex ? "bg-fermento-yellow w-8" : "bg-white/50 hover:bg-white w-2"
-            }`}
-            aria-label={`Ir para o slide ${idx + 1}`}
-          />
-        ))}
-      </div>
+        {slide.client}
+      </Link>
     </div>
   )
 }
