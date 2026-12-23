@@ -29,7 +29,8 @@ export default async function PublicationDetailPage({ params }: { params: Promis
       <Header />
       <main className="flex-1 flex flex-col">
         <section className="px-4 py-24 md:px-6 bg-fermento-graphite border-b border-fermento-border">
-          <div className="container mx-auto max-w-4xl space-y-8">
+          <div className="container mx-auto max-w-4xl grid gap-10 lg:grid-cols-[1fr_240px] lg:items-center">
+          <div className="space-y-8 min-w-0">
             <div className="flex items-center gap-2 text-fermento-yellow text-sm font-medium uppercase tracking-wider">
               <BookOpen size={18} />
               {publication.category}
@@ -75,6 +76,19 @@ export default async function PublicationDetailPage({ params }: { params: Promis
               </div>
             )}
           </div>
+
+          {/* capa ao lado do título (no celular ela aparece mais abaixo, junto da ficha técnica) */}
+          {publication.coverImage && (
+            <div className="hidden lg:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={publication.coverImage}
+                alt={`Capa do livro ${publication.title}`}
+                className="w-full aspect-[2/3] object-cover rounded-lg border border-fermento-border shadow-[0_30px_80px_rgba(0,0,0,0.6)] rotate-[1.5deg] transition-transform duration-500 hover:rotate-0"
+              />
+            </div>
+          )}
+          </div>
         </section>
 
         {publication.audiolivro && (
@@ -92,7 +106,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
               {/* Sidebar (Capa e Ficha Técnica) */}
               <aside className="w-full lg:w-1/3 flex-shrink-0 space-y-8">
                 {publication.coverImage && (
-                  <div className="relative w-full aspect-[3/4] overflow-hidden rounded-lg border border-fermento-border shadow-2xl bg-fermento-black">
+                  <div className="relative w-full aspect-[3/4] overflow-hidden rounded-lg border border-fermento-border shadow-2xl bg-fermento-black lg:hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img 
                       src={publication.coverImage} 
