@@ -9,6 +9,25 @@ import { ContadorLeitores } from "@/components/shared/ContadorLeitores"
 import { AudioLivroPlayer } from "@/components/shared/AudioLivroPlayer"
 import { AudioLivroAtalho } from "@/components/shared/AudioLivroAtalho"
 import Link from "next/link"
+import { metaPagina } from "@/lib/seo"
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const pub = publications.find((p) => p.slug === slug)
+  if (!pub) return { title: "Publicação não encontrada" }
+  const titulo = pub.audiolivro
+    ? `${pub.title} — ebook e audiolivro grátis`
+    : pub.fileType === "epub"
+      ? `${pub.title} — ebook grátis`
+      : pub.title
+  return metaPagina({
+    titulo,
+    descricao: pub.shareDescription || pub.summary,
+    imagem: pub.heroImage || pub.coverImage,
+    caminho: `/publicacoes/${pub.slug}`,
+    tipo: "article",
+  })
+}
 
 export function generateStaticParams() {
   return publications.map((pub) => ({

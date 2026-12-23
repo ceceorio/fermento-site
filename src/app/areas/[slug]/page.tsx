@@ -6,7 +6,15 @@ import { ProjectCard } from "@/components/shared/ProjectCard"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { metaPagina } from "@/lib/seo"
 import * as LucideIcons from "lucide-react"
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const area = areas.find((a) => a.slug === slug)
+  if (!area) return { title: "Área não encontrada" }
+  return metaPagina({ titulo: area.title, descricao: area.description, caminho: `/areas/${area.slug}` })
+}
 
 export function generateStaticParams() {
   return areas.map((area) => ({

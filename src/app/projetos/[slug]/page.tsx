@@ -8,8 +8,24 @@ import Image from "next/image"
 import Link from "next/link"
 import { ExternalLink, Download } from "lucide-react"
 import { publications } from "@/content/publications"
+import { metaPagina } from "@/lib/seo"
 import { ContadorLeitores } from "@/components/shared/ContadorLeitores"
 import { AudioLivroAtalho } from "@/components/shared/AudioLivroAtalho"
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const project: any = projects.find((p) => p.slug === slug)
+  if (!project) return { title: "Projeto não encontrado" }
+  const livro = publications.find((p) => p.projectSlug === project.slug)
+  return metaPagina({
+    titulo: project.title,
+    descricao: livro?.shareDescription || project.subtitle || project.summary,
+    imagem: livro?.heroImage || project.coverImage || project.gallery?.[0] || livro?.coverImage,
+    caminho: `/projetos/${project.slug}`,
+    tipo: "article",
+  })
+}
 
 export function generateStaticParams() {
   return projects.map((project) => ({

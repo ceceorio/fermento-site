@@ -1,13 +1,15 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import { captacaoIntro, captacaoProjects } from "@/content/captacao"
 import Link from "next/link"
 
-export const metadata = {
-  title: "Projetos em Captação — Fermento Cultural",
-  description: "Patrocine cultura com incentivo fiscal: projetos da Fermento Cultural aprovados na Lei Rouanet e, em parceria com a Can Art Change The World? Foundation, na Lei do ISS do Rio de Janeiro."
-}
+export const metadata = metaPagina({
+  titulo: "Projetos em Captação",
+  descricao: "Patrocine cultura com incentivo fiscal: projetos da Fermento Cultural aprovados na Lei Rouanet e, em parceria com a Can Art Change The World? Foundation, na Lei do ISS do Rio de Janeiro.",
+  caminho: "/projetos-em-captacao",
+})
 
 export default function ProjetosEmCaptacaoPage() {
   return (

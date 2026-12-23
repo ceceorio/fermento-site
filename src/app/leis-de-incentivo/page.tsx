@@ -1,4 +1,5 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -8,10 +9,11 @@ import {
   Receipt, ScrollText
 } from "lucide-react"
 
-export const metadata = {
-  title: 'Leis de Incentivo à Cultura | Fermento Cultural',
-  description: 'Entenda, de forma clara, como funcionam a Lei Rouanet, o ICMS do Rio de Janeiro e o ISS da cidade do Rio para patrocínio de projetos culturais.',
-}
+export const metadata = metaPagina({
+  titulo: "Leis de Incentivo à Cultura",
+  descricao: "Entenda, de forma clara, como funcionam a Lei Rouanet, o ICMS do Rio de Janeiro e o ISS da cidade do Rio para patrocínio de projetos culturais.",
+  caminho: "/leis-de-incentivo",
+})
 
 export default function LeisIncentivoPage() {
   return (

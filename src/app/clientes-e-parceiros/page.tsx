@@ -1,6 +1,13 @@
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { siteContent } from "@/content/site"
+
+export const metadata = metaPagina({
+  titulo: "Clientes e parceiros",
+  descricao: "Instituições, empresas e organizações que constroem projetos culturais e sociais com a Fermento Cultural.",
+  caminho: "/clientes-e-parceiros",
+})
 
 export default function ClientesParceirosPage() {
   const categories = [

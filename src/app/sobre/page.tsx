@@ -1,8 +1,15 @@
 import { siteContent } from "@/content/site"
 import { Header } from "@/components/layout/Header"
+import { metaPagina } from "@/lib/seo"
 import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+
+export const metadata = metaPagina({
+  titulo: "Sobre a Fermento Cultural",
+  descricao: "Nossa trajetória: gestão sociocultural, projetos e territórios criativos no Rio de Janeiro e no Brasil.",
+  caminho: "/sobre",
+})
 
 export default function SobrePage() {
   return (
