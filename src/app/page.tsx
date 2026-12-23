@@ -24,8 +24,8 @@ export default function Home() {
   // vitrine da home, escolhida a dedo (a lista completa fica em /projetos)
   const vitrine = ["essas-mulheres-teatro-musical", "a-efemera-beleza-das-flores", "batalha-das-divas"];
   const projetosFermento = vitrine.flatMap(slug => projects.filter(p => p.slug === slug));
-  const instituicoes = projects.filter(p => p.fermentoRole === "Instituições sob Gestão");
-  const projetosParceria = projects.filter(p => p.fermentoRole === "Projetos em Parceria");
+  const instituicoes = projects.filter(p => p.fermentoRole === "Instituições sob Gestão" && !p.discreto);
+  const projetosParceria = projects.filter(p => p.fermentoRole === "Projetos em Parceria" && !p.discreto && p.coverImage);
 
   return (
     <>
@@ -187,7 +187,7 @@ export default function Home() {
                 <h4 className="font-serif text-3xl md:text-4xl text-fermento-white">{siteContent.ecossistema.projetosEmParceria.title}</h4>
                 <p className="text-fermento-gray text-lg">{siteContent.ecossistema.projetosEmParceria.description}</p>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2">
                 {projetosParceria.slice(0, 3).map((project) => (
                   <ProjectCard 
                     key={project.id} 

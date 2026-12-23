@@ -38,7 +38,7 @@ export default function ClientesParceirosPage() {
                   <p className="text-lg text-fermento-gray">{bloco.texto}</p>
                 </div>
                 <ul className="divide-y divide-fermento-border border-y border-fermento-border">
-                  {projects.filter((p) => p.fermentoRole === bloco.papel).map((p) => (
+                  {projects.filter((p) => p.fermentoRole === bloco.papel).sort((a, b) => Number(!!a.discreto) - Number(!!b.discreto)).map((p) => (
                     <li key={p.id}>
                       <Link href={`/projetos/${p.slug}`} className="group block py-6">
                         <span className="font-serif text-2xl text-fermento-white transition-colors group-hover:text-fermento-yellow">{p.title}</span>

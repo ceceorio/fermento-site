@@ -13,8 +13,8 @@ export const metadata = metaPagina({
 
 export default function ProjetosPage() {
   const projetosFermento = projects.filter(p => p.fermentoRole === "Projetos Fermento");
-  const instituicoes = projects.filter(p => p.fermentoRole === "Instituições sob Gestão");
-  const projetosParceria = projects.filter(p => p.fermentoRole === "Projetos em Parceria");
+  const instituicoes = projects.filter(p => p.fermentoRole === "Instituições sob Gestão").sort((a, b) => Number(!!a.discreto) - Number(!!b.discreto));
+  const projetosParceria = projects.filter(p => p.fermentoRole === "Projetos em Parceria").sort((a, b) => Number(!!a.discreto) - Number(!!b.discreto));
 
   return (
     <>

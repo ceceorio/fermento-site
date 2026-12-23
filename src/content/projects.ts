@@ -167,6 +167,7 @@ export const projects = [
   {
     id: "instituto-terra-nova",
     slug: "instituto-terra-nova",
+    discreto: true, // fica no site, mas fora do menu e da home, e no fim das listas
     title: "Instituto Terra Nova",
     summary: "O Instituto Terra Nova integra o ecossistema da Fermento Cultural como uma organização com foco no desenvolvimento de projetos socioculturais e de impacto. A Fermento Cultural atua na sua gestão estratégica e fortalecimento institucional.",
     areaId: "gestao-sociocultural",
@@ -359,6 +360,7 @@ export const projects = [
   {
     id: "cristo-redentor",
     slug: "projetos-cristo-redentor",
+    discreto: true, // fica no site, mas fora do menu e da home, e no fim das listas
     title: "Santuário Arquidiocesano do Cristo Redentor",
     summary: "Atuação como prestadora de serviços técnicos (elaboração, agenciamento, produção e coordenação administrativa financeira) sob contratação de produtora parceira.",
     longDescription: "Os projetos desenvolvidos para o Santuário Arquidiocesano do Cristo Redentor são realizações oficiais da instituição.\n\nA participação da Fermento Cultural ocorreu exclusivamente por meio da prestação de serviços técnicos especializados. Atuando sob a contratação de uma produtora executiva parceira do Santuário, a Fermento foi responsável por frentes estratégicas, incluindo elaboração de projetos em leis de incentivo, agenciamento, produção e composição da equipe de coordenação administrativa e financeira em múltiplos projetos.",
@@ -458,6 +460,7 @@ export const projects = [
   {
     id: "sala-cecilia",
     slug: "projetos-sala-cecilia-meireles",
+    discreto: true, // fica no site, mas fora do menu e da home, e no fim das listas
     title: "Sala Cecília Meireles",
     summary: "Projetos de gestão e captação em parceria.",
     areaId: "gestao-sociocultural",

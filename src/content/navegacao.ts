@@ -18,7 +18,6 @@ export const menu: GrupoMenu[] = [
       { nome: "Todos os projetos", href: "/projetos", detalhe: "Próprios, sob gestão e em parceria" },
       { nome: "Casa Amarela Providência", href: "/projetos/casa-amarela-providencia", detalhe: "Instituição sob gestão" },
       { nome: "Can Art Change the World – Brasil", href: "/projetos/can-art-change-the-world-brasil", detalhe: "Instituição sob gestão" },
-      { nome: "Instituto Terra Nova", href: "/projetos/instituto-terra-nova", detalhe: "Instituição sob gestão" },
     ],
   },
   { nome: "Em captação", href: "/projetos-em-captacao" },
