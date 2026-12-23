@@ -4,6 +4,7 @@ export const publications = [
     slug: "a-ultima-tela-de-um-verao-carioca",
     shortLink: "ultima-tela",
     contador: true,
+    audiolivro: true,
     fileType: "epub",
     projectSlug: "ultima-tela-de-um-verao-carioca",
     title: "A Última Tela de um Verão Carioca",

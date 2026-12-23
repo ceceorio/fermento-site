@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import {
+  chaveDeContagem,
   chaveValida,
   cookieOpcoes,
   ehRobo,
@@ -7,6 +8,7 @@ import {
   publicacaoComContador,
   registrar,
   respostaPublica,
+  tipoDaUrl,
   totalDe,
 } from "@/lib/contador"
 
@@ -17,9 +19,12 @@ export const dynamic = "force-dynamic"
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   if (!publicacaoComContador(slug)) return NextResponse.json({ erro: "não encontrado" }, { status: 404 })
-  const total = await totalDe(slug)
+  const tipo = tipoDaUrl(request.nextUrl.searchParams.get("tipo"))
+  const total = await totalDe(chaveDeContagem(slug, tipo))
   if (chaveValida(request.nextUrl.searchParams.get("chave"))) {
-    return NextResponse.json({ total, publico: respostaPublica(total) }, { headers: { "Cache-Control": "no-store" } })
+    const leitores = await totalDe(slug)
+    const ouvintes = await totalDe(chaveDeContagem(slug, "audio"))
+    return NextResponse.json({ total, leitores, ouvintes, publico: respostaPublica(total) }, { headers: { "Cache-Control": "no-store" } })
   }
   return NextResponse.json(respostaPublica(total), { headers: { "Cache-Control": "no-store" } })
 }
@@ -28,12 +33,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   if (!publicacaoComContador(slug)) return NextResponse.json({ erro: "não encontrado" }, { status: 404 })
-  const cookie = nomeCookie(slug)
+  const chave = chaveDeContagem(slug, tipoDaUrl(request.nextUrl.searchParams.get("tipo")))
+  const cookie = nomeCookie(chave)
   const jaContada = request.cookies.has(cookie)
   if (ehRobo(request.headers.get("user-agent"))) {
-    return NextResponse.json(respostaPublica(await totalDe(slug)))
+    return NextResponse.json(respostaPublica(await totalDe(chave)))
   }
-  const r = await registrar(slug, "leitura", jaContada)
+  const r = await registrar(chave, "leitura", jaContada)
   const res = NextResponse.json(respostaPublica(r.total), { headers: { "Cache-Control": "no-store" } })
   if (!jaContada) res.cookies.set(cookie, "1", cookieOpcoes)
   return res

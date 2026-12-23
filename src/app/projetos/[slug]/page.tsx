@@ -9,6 +9,7 @@ import Link from "next/link"
 import { ExternalLink, Download } from "lucide-react"
 import { publications } from "@/content/publications"
 import { ContadorLeitores } from "@/components/shared/ContadorLeitores"
+import { AudioLivroAtalho } from "@/components/shared/AudioLivroAtalho"
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -105,6 +106,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         <a href={book.contador ? `/api/contador/${book.slug}/baixar` : book.fileUrl} className="inline-flex items-center rounded-md bg-fermento-yellow px-5 py-3 text-sm font-bold text-fermento-black hover:opacity-90">
                           <Download className="mr-2 h-4 w-4" /> Baixar o livro (EPUB)
                         </a>
+                        {book.audiolivro && (
+                          <AudioLivroAtalho slug={book.slug} className="inline-flex items-center rounded-md border border-fermento-yellow px-5 py-3 text-sm font-bold text-fermento-yellow hover:bg-fermento-yellow hover:text-fermento-black" />
+                        )}
                         <Link href={`/publicacoes/${book.slug}`} className="inline-flex items-center rounded-md border border-fermento-border px-5 py-3 text-sm font-medium text-fermento-white hover:border-fermento-yellow">
                           Ficha completa
                         </Link>

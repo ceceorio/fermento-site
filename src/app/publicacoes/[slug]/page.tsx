@@ -6,6 +6,8 @@ import { BookOpen, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { MaximizeButton } from "@/components/shared/MaximizeButton"
 import { ContadorLeitores } from "@/components/shared/ContadorLeitores"
+import { AudioLivroPlayer } from "@/components/shared/AudioLivroPlayer"
+import { AudioLivroAtalho } from "@/components/shared/AudioLivroAtalho"
 import Link from "next/link"
 
 export function generateStaticParams() {
@@ -56,11 +58,26 @@ export default async function PublicationDetailPage({ params }: { params: Promis
                 >
                   <Download className="mr-2 h-5 w-5" /> Baixar o livro grátis (EPUB)
                 </a>
+                {publication.audiolivro && (
+                  <AudioLivroAtalho
+                    slug={publication.slug}
+                    className="inline-flex items-center justify-center rounded-md border border-fermento-yellow px-6 py-4 text-base font-bold text-fermento-yellow hover:bg-fermento-yellow hover:text-fermento-black"
+                  />
+                )}
                 {publication.contador && <ContadorLeitores slug={publication.slug} />}
               </div>
             )}
           </div>
         </section>
+
+        {publication.audiolivro && (
+          <AudioLivroPlayer
+            slug={publication.slug}
+            titulo={publication.title}
+            autores={publication.details?.["Autores"]}
+            capa={publication.coverImage}
+          />
+        )}
 
         <section className="px-4 py-24 md:px-6">
           <div className="container mx-auto max-w-6xl">

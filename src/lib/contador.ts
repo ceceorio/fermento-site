@@ -20,7 +20,7 @@ const BOTS = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|previ
 type Registro = { total: number; leituras: number; downloads: number; atualizadoEm: string }
 type Banco = Record<string, Registro>
 
-const pasta = process.env.FERMENTO_DATA_DIR || path.join(os.homedir(), "fermento-data")
+export const pasta = process.env.FERMENTO_DATA_DIR || path.join(os.homedir(), "fermento-data")
 const arquivo = path.join(pasta, "contadores.json")
 
 let fila: Promise<unknown> = Promise.resolve()
@@ -47,6 +47,15 @@ async function gravar(banco: Banco) {
 
 export function publicacaoComContador(slug: string) {
   return publications.find((p) => p.slug === slug && p.contador === true)
+}
+
+// Cada publicação tem um contador de leitores e, se tiver audiolivro, um de ouvintes.
+export type TipoContagem = "leitura" | "audio"
+export function chaveDeContagem(slug: string, tipo: TipoContagem = "leitura") {
+  return tipo === "audio" ? `${slug}__audio` : slug
+}
+export function tipoDaUrl(valor: string | null): TipoContagem {
+  return valor === "audio" ? "audio" : "leitura"
 }
 
 export function ehRobo(userAgent: string | null) {
