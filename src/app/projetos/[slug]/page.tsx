@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export function generateStaticParams() {
-  return projects.map((project) => ({
+  // a Batalha das Divas tem página própria
+  return projects.filter((p) => p.slug !== "batalha-das-divas").map((project) => ({
     slug: project.slug,
   }))
 }
