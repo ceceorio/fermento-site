@@ -22,6 +22,8 @@ type Slide = {
   video?: string
   poster?: string
   image?: string
+  /** enquadramento próprio da imagem (classes Tailwind); sem ele, vale o padrão */
+  enquadramento?: string
   /** "arte": ilustração que já traz o título e não pode ser cortada */
   layout?: 'arte'
 }
@@ -38,6 +40,20 @@ const slides: Slide[] = [
     clientHref: '/sobre',
     color: '#14110f',
     image: livro?.heroImage,
+  },
+  {
+    id: 'batalha-das-divas',
+    title: 'Batalha das Divas 3',
+    text: 'Duas noites no Imperator, no Méier, com a Turma OK e seus 65 anos de arte transformista.',
+    href: '/projetos/batalha-das-divas',
+    cta: 'Ver as três edições',
+    client: 'Foto: Luciana Meireles',
+    clientHref: '/projetos/batalha-das-divas#edicao-3',
+    color: '#1c0a04',
+    image: '/batalha-das-divas-3/diva-vermelho.jpg',
+    // no computador a foto ocupa a direita e se dissolve no fundo, para o rosto não ficar atrás do texto
+    enquadramento:
+      'w-full object-[34%_top] lg:left-auto lg:right-0 lg:w-[72%] lg:object-[50%_10%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]',
   },
   {
     id: 'essas-mulheres',
@@ -192,7 +208,7 @@ export function HeroCarousel() {
                     {slide.video && <SlideVideo src={slide.video} poster={slide.poster} active={active} />}
                     {slide.image && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={slide.image} alt="" className="absolute inset-0 h-full w-full object-cover object-[82%_center] lg:object-center" />
+                      <img src={slide.image} alt="" className={`absolute inset-0 h-full object-cover ${slide.enquadramento ?? 'w-full object-[82%_center] lg:object-center'}`} />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent lg:bg-gradient-to-r lg:from-black/90 lg:via-black/50" />
                     <div className="container relative mx-auto flex h-full flex-col justify-end px-6 pb-24 lg:justify-center lg:pb-16">
